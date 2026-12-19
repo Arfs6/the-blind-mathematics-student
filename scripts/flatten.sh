@@ -142,5 +142,9 @@ if grep -qE '\\(authorprompt|authorpromptinline|figureplaceholder)\{' flat.tex; 
   grep -nE '\\(authorprompt|authorpromptinline|figureplaceholder)\{' flat.tex >&2
   exit 1
 fi
-grep -q 'Figure (pending)' flat.tex || { echo "error: figure placeholders did not survive flattening" >&2; exit 1; }
-echo "flattened -> flat.tex ($(wc -l < flat.tex) lines, $(grep -c 'AUTHOR PROMPT' flat.tex) author prompts, $(grep -c 'Figure (pending)' flat.tex) figure placeholders)" >&2
+# Figure placeholders are optional: only check that none are left unexpanded
+# (the residual-macro check above covers that). Their count is reported.
+if grep -q 'Figure (pending)' flat.tex; then
+  echo "note: $(grep -c 'Figure (pending)' flat.tex) figure placeholder(s) still pending" >&2
+fi
+echo "flattened -> flat.tex ($(wc -l < flat.tex) lines, $(grep -c 'AUTHOR PROMPT' flat.tex) author prompts, $(grep -c 'Figure (pending)' flat.tex || true) figure placeholders)" >&2

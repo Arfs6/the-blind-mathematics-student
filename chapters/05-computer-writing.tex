@@ -17,7 +17,15 @@ what the machine will do with the next key. When that model breaks --- the
 screen reader falls silent, or announces something unexpected --- the student
 must rebuild it from speech alone.
 
-\authorprompt{Describe your own mental-model failures and recoveries: a time the screen reader misled you about where you were in a document, and how you learned to detect and recover from that state.}
+The commonest failure is flat, ambiguous speech. In a solution the screen
+reader may announce ``$4x2$'' or ``42'' in one run. The student knows that
+the $2$ is \emph{probably} a power, but the announcement reads it as a base.
+Only the following step gives it away: if the next step is $16$, then it was
+$4^2$ all along. This happens constantly with PDF documents, where the
+structure that would disambiguate the reading was never stored in the file.
+Recovery, in practice, means reasoning backwards from the steps that follow
+--- reading ahead to find the announcement that resolves the ambiguity, then
+returning to the unclear point with the model repaired.
 
 \section{Tools needed}
 
@@ -36,7 +44,17 @@ equation objects, which a screen reader can navigate but which are awkward to
 edit precisely: fine positioning inside a nested fraction or root is slow, and
 converting the document to other formats loses or mangles the equations.
 
-\authorprompt{Give your honest Word workflow: how you insert and edit equations, and one worked exercise written in Word, including where Word fought back.}
+The author's honest position: Microsoft Word has not really been used for
+mathematics. It is known that Word has an equation editor, and that Word
+documents written the right way can be accessible --- but the experience
+available here is only this: on the one occasion an examination was
+requested as a Word document, it was completely unreadable, probably because
+the equations had not been produced with an accessible tool at that time.
+Readers should therefore treat this section as a warning about asking for
+``a Word document'' as if that solved accessibility, rather than as a Word
+tutorial. A lecturer who wants to help should ask the student which format
+they actually read well --- for the author, that is \LaTeX{} source converted
+to HTML (below) --- and provide that.
 
 \section{Writing in Markdown}
 
@@ -56,7 +74,28 @@ two-dimensional layout to guess at --- and because \LaTeX{} converts cleanly
 into many other formats. It is also the format in which this book itself is
 written.
 
-\authorprompt{Add a worked exercise written in \LaTeX{} source, line by line, showing how you proof-read the source with a screen reader before compiling.}
+Two standard shapes cover most undergraduate work. The quadratic formula,
+as source:
+
+\begin{verbatim}
+$x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}$
+\end{verbatim}
+
+and a matrix, as source:
+
+\begin{verbatim}
+$A = \begin{bmatrix} a & b \\ c & d \end{bmatrix}$
+\end{verbatim}
+
+Proof-reading \LaTeX{} source by ear means listening for the structure the
+markup declares: every \texttt{\textbackslash frac} must be followed by two
+braced groups, every \texttt{\textbackslash sqrt} by its radicand, every row
+of a matrix by \texttt{\textbackslash\textbackslash} except the last. Because
+the source is plain text, the student can read it back character by
+character, search for a missing brace, and fix it before compiling. The
+compiled HTML (via make4ht, with MathML and/or MathJax) is then read again
+as the final check, since conversion can flatten or misplace structure that
+the source stated clearly.
 
 \section{Writing with AI}
 
@@ -67,11 +106,25 @@ not go away --- but the output can be customised in advance: ``give me this
 equation in \LaTeX{}'', ``read this back as plain text'', ``describe each step
 separately''.
 
-\authorprompt{Describe how you actually use AI for mathematics writing: typical prompts, how you verify the result, and a case where the AI produced something wrong that you caught (or did not).}
+The author's AI use for writing is mostly through coding agents such as
+OpenCode: state what document or equation is wanted, what it should contain,
+and in which format, and the agent drafts it. By the time proficiency with
+coding agents was reached, the formal mathematics courses were already
+finished, so most AI-assisted writing since then has not been in an
+education setting, and experience here is limited. The working rule remains
+the general one: the student tells the tool what is wanted, then reads and
+checks the result like any other draft. Customisable output --- ``in
+\LaTeX{}'', ``as plain text'', ``one step at a time'' --- is the real
+advantage; the checking responsibility does not transfer to the tool.
 
 \section{Version control}
 
 Because computer writing produces text files, the work can be versioned with
 Git: every draft is kept, changes are reviewable, and no version is ever lost.
 This directly answers the typewriter's worst weakness --- there is no
-irreversible typing here. \authorprompt{State whether you use Git for your own mathematics work, and if so, show a short example of a commit history for one assignment.}
+irreversible typing here. The author's confession: Git was \emph{not} used
+for mathematics work during the degree, and documents were lost --- more
+than once. Starting again, Git and GitHub would be automated from the first
+day of every course, precisely so that no draft depends on a single copy
+surviving on one machine. Students reading this book should take the cheaper
+lesson: version from the start.

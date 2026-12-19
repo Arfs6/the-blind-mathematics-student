@@ -1,51 +1,95 @@
-\chapter{One Exercise, Four Ways}
+\chapter{Two Exercises, Four Ways}
+\label{chap:four-ways}
 
-This chapter works the same short exercise in all four methods, so that the
-reader can compare them directly rather than taking any chapter's word for it.
-The exercise is deliberately small but not trivial: it contains a fraction, a
-square root, a superscript, and a term that must be checked.
+This chapter works two exercises in all four methods, so that the reader can
+compare the methods directly rather than taking any chapter's word for it.
+The first exercise is deliberately simple: pure fraction arithmetic. The
+second is harder and more typical of university work: a matrix with Latin
+letters, which forces two-dimensional layout into one-dimensional text in
+every method except the computer.
+
+\section{Exercise 1: fraction arithmetic}
 
 \begin{quote}
-	Simplify $\dfrac{x^2-1}{\sqrt{x+1}}$ and state for which values of $x$ the
-	expression is defined.
+	Compute $\dfrac{1}{2} + \dfrac{1}{3}$, showing your working.
 \end{quote}
 
-\section{In braille}
+Answer: $\dfrac{1}{2} + \dfrac{1}{3} = \dfrac{3}{6} + \dfrac{2}{6} =
+	\dfrac{5}{6}$, so the two fractions add to five-sixths. The interest is not
+the answer --- it is how each method writes the fraction bars, the common
+denominator step, and the final simplification, and how each method lets the
+student check the work afterwards.
 
-\authorprompt{Write this exercise in Nemeth braille: give the cell-by-cell transcription of the problem and of your working, and describe how you would re-read and check it.}
+\subsection{In braille}
 
-\section{On the typewriter}
+\authorprompt{Write Exercise 1 in Nemeth braille: give the cell-by-cell transcription of the problem and of your working (dots numbered per cell), and describe how you would re-read and check it on a Perkins brailler and with a slate.}
 
-\authorprompt{Type this exercise exactly as you would on a typewriter, using your improvised conventions. Note every place where the machine forced a compromise, and whether you could check the result afterwards.}
+\subsection{On the typewriter}
 
-\section{Through a transcriber}
+\authorprompt{Type Exercise 1 exactly as you would on a typewriter, using your improvised conventions for fractions. Note every place where the machine forced a compromise, and whether you could check the result afterwards.}
 
-\authorprompt{Write this exercise as a dictation: how you describe it to a transcriber, what they produce, and how you verify the produced copy before trusting it.}
+\subsection{Through a transcriber}
 
-\section{On the computer}
+\authorprompt{Write Exercise 1 as a dictation: how you describe it to a transcriber, what they produce, and how you verify the produced copy before trusting it.}
+
+\subsection{On the computer}
 
 In Markdown source the problem is written as plain text:
 
 \begin{verbatim}
-Simplify $\frac{x^2-1}{\sqrt{x+1}}$ and state for which values
-of $x$ the expression is defined.
+Compute $\frac{1}{2} + \frac{1}{3}$, showing your working.
 \end{verbatim}
 
 In \LaTeX{} source the same problem is written as:
 
 \begin{verbatim}
-Simplify $\dfrac{x^2-1}{\sqrt{x+1}}$ and state for which values
-of $x$ the expression is defined.
+Compute $\dfrac{1}{2} + \dfrac{1}{3}$, showing your working.
 \end{verbatim}
 
 The student can read this source back character by character, edit it, and
 compile it to HTML, PDF, or EPUB for whichever reader needs it. \authorprompt{Add your own worked solution in your preferred computer format, showing the source you actually wrote and how you proof-read it before submitting.}
 
+\section{Exercise 2: a matrix with Latin letters}
+
+\begin{quote}
+	Let $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$. Find
+	$\det(A)$, and evaluate it for $a=2$, $b=1$, $c=3$, $d=4$.
+\end{quote}
+
+Answer: $\det(A) = ad - bc = (2 \times 4) - (1 \times 3) = 8 - 3 = 5$. The
+matrix is the test: two rows, two columns, and brackets must survive being
+flattened into a line of braille cells, a line of typewriter characters, a
+spoken description, or a screen-reader announcement.
+
+\subsection{In braille}
+
+\authorprompt{Write Exercise 2 in Nemeth braille, cell by cell: how do you open and close the matrix, separate rows and columns, and write the determinant step? Describe reading it back and checking the layout by touch.}
+
+\subsection{On the typewriter}
+
+\authorprompt{Type Exercise 2 exactly as you would on a typewriter. How do you represent a two-by-two matrix with a one-dimensional machine --- rows on separate lines, words, brackets? Note where the representation becomes ambiguous.}
+
+\subsection{Through a transcriber}
+
+\authorprompt{Write Exercise 2 as a dictation: how you describe rows, columns, and brackets so the transcriber produces the intended matrix, and how you verify their copy. Include any layout misunderstanding this kind of problem commonly causes.}
+
+\subsection{On the computer}
+
+In \LaTeX{} source the matrix is structural, not visual:
+
+\begin{verbatim}
+Let $A = \begin{pmatrix} a & b \\ c & d \end{pmatrix}$.
+Find $\det(A) = ad - bc$.
+\end{verbatim}
+
+A screen reader can announce the structure row by row, and the same source
+compiles to HTML (MathML/MathJax), PDF, or EPUB. \authorprompt{Add your own worked solution in your preferred computer format, including how you proof-read the matrix source by ear before submitting.}
+
 \section{Comparison}
 
 \begin{table}[ht]
 	\centering
-	\caption{The same exercise in four methods. Fill the cells from the sections above as they are completed.}
+	\caption{The same two exercises in four methods. Fill the cells from the sections above as they are completed.}
 	\label{tab:four-ways}
 	\begin{tabular}{@{}p{2.8cm}p{4.4cm}p{4.4cm}@{}}
 		\toprule

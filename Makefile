@@ -23,6 +23,7 @@ html:
 	rm -rf site && mkdir -p site
 	make4ht -a debug $(STEM).tex "mathjax" "" "" "-interaction=nonstopmode"
 	mv $(STEM).html $(STEM).css $(STEM)*x.svg site/
+	mkdir -p site/figures && cp figures/*.jpg site/figures/
 	@echo "HTML book: site/$(STEM).html"
 
 epub:

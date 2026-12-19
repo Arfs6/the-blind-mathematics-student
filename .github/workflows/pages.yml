@@ -34,6 +34,7 @@ jobs:
           mkdir -p site
           make4ht -a debug the-blind-mathematics-student.tex "mathjax"
           mv the-blind-mathematics-student.html the-blind-mathematics-student.css the-blind-mathematics-student*x.svg site/
+          mkdir -p site/figures && cp figures/*.jpg site/figures/
           mv site/the-blind-mathematics-student.html site/index.html
 
       - name: Upload Pages artifact

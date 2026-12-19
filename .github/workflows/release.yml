@@ -34,7 +34,8 @@ jobs:
           zip -r the-blind-mathematics-student-html.zip \
             the-blind-mathematics-student.html \
             the-blind-mathematics-student.css \
-            the-blind-mathematics-student*x.svg
+            the-blind-mathematics-student*x.svg \
+            figures/*.jpg
 
       - name: Build EPUB with tex4ebook
         run: |

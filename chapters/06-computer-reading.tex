@@ -30,7 +30,15 @@ gives --- the AI is a presenter, not an oracle --- but customisation makes the
 presentation fit the task: a summary for revision, a symbol-by-symbol reading
 for learning new notation, or a plain-text version for editing.
 
-\authorprompt{Give one concrete example: a piece of mathematics you had an AI read to you, the prompt you used, how the presentation differed from the source, and how you verified nothing was lost.}
+Most of the author's AI reading of mathematics goes through a ``be my eyes''
+style assistant: point it at the file to be read, and it reads the file
+aloud. Two follow-ups are common. Sometimes the material is asked for in
+\LaTeX{}, producing a file that can be converted with make4ht to HTML and
+then read properly, at leisure, with navigation. Sometimes the spoken
+reading is used directly, and the student asks for confirmation when a part
+is not understood. Either way, the AI reading is a presentation to be worked
+with --- questioned, repeated, and converted --- not a final text to trust
+blindly.
 
 \section{Reading plain text, Markdown, and \LaTeX{} source}
 
@@ -89,4 +97,20 @@ book.
 
 \section{Learning time}
 
-\authorprompt{Estimate honestly, for each stage: learning the keyboard and screen reader, learning to write mathematics in your main format, and learning to read mathematics in other people's formats. These three curves are different lengths.}
+Three different curves are usually confused as one. Getting started is
+fast: a day or two to be basically working with a keyboard and screen
+reader. Becoming proficient takes much longer, and the honest self-assessment
+is that proficiency is never finished --- the author doubts anyone reaches
+``as good as I would like'' and stops there; starting in primary school
+rather than at university would have changed the curve.
+
+The three stages, in the author's case: the keyboard and screen reader were
+already known before mathematics writing began, so that curve was behind
+them. Writing started in Markdown, converted with Pandoc to HTML for
+reading back; Markdown is very easy, both from prior sighted exposure and
+because its symbols are keyboard symbols ($+$, $-$) or short commands
+(\texttt{\textbackslash pm}). Markdown was left behind when complex symbols
+were needed --- the vector symbol was the breaking point --- and \LaTeX{}
+with \textsf{amsmath} and \textsf{amssymb} took over. Reading other people's
+formats remains the slowest curve of the three, because their files are
+whatever they are.

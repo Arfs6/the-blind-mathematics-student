@@ -71,6 +71,6 @@ Makefile                            local build targets
   attaches them to a GitHub release.
 
 A second book — lectures, examinations, costs, Nigerian provision, and other
-logistical skills — is planned. Material for it is parked in
-`chapters/appendix-book2.tex` so that this book stays focused on reading and
-writing mathematics.
+logistical skills — is planned. Material for it is parked outside this
+repository (in the author's personal notes) so that it is neither published
+nor lost, and this book stays focused on reading and writing mathematics.
