@@ -1,0 +1,77 @@
+\chapter{Writing Mathematics on a Computer}
+
+The computer is the most complex of the four methods and, once mastered, the
+most flexible. Its input is just a keyboard --- the same as the typewriter's ---
+but its output can be edited, re-read, converted between formats, and shared.
+Everything the typewriter cannot do, the computer can; the price is that the
+student must learn to work through a screen reader and keep a mental model of
+what the machine is doing.
+
+\section{The mental model}
+
+Learning to write mathematics on a computer is not only learning keystrokes.
+It involves paying close attention to what the screen reader says and
+maintaining a mental model of the document: where the cursor is, what is
+selected, whether you are inside an equation object or in ordinary text, and
+what the machine will do with the next key. When that model breaks --- the
+screen reader falls silent, or announces something unexpected --- the student
+must rebuild it from speech alone.
+
+\authorprompt{Describe your own mental-model failures and recoveries: a time the screen reader misled you about where you were in a document, and how you learned to detect and recover from that state.}
+
+\section{Tools needed}
+
+\begin{itemize}
+	\item A computer with a screen reader (for example NVDA on Windows, or
+	      VoiceOver on Apple platforms).
+	\item A text editor or word processor, depending on the format used.
+	\item Optionally, a refreshable braille display for silent, tactile reading
+	      of what has been written.
+\end{itemize}
+
+\section{Writing in Microsoft Word}
+
+Word is the format most universities expect. Mathematics is inserted as
+equation objects, which a screen reader can navigate but which are awkward to
+edit precisely: fine positioning inside a nested fraction or root is slow, and
+converting the document to other formats loses or mangles the equations.
+
+\authorprompt{Give your honest Word workflow: how you insert and edit equations, and one worked exercise written in Word, including where Word fought back.}
+
+\section{Writing in Markdown}
+
+Markdown is plain text with simple punctuation for structure. Mathematics is
+written inside dollar signs, for example \texttt{\$x\string^2 + 1\$}. Because the file
+is plain text, the student can read back exactly what was written, edit it
+freely, and keep it under version control. Markdown can then be compiled to
+the student's preferred format (Chapter~\ref{chap:computer-reading}).
+
+\section{Writing in \LaTeX}
+
+\LaTeX{} is descriptive and verbose: a fraction is written as
+\texttt{\textbackslash frac\{a\}\{b\}}, a square root as
+\texttt{\textbackslash sqrt\{x\}}. This verbosity is a strength for a blind
+writer, because the structure is fully explicit in text --- there is no hidden
+two-dimensional layout to guess at --- and because \LaTeX{} converts cleanly
+into many other formats. It is also the format in which this book itself is
+written.
+
+\authorprompt{Add a worked exercise written in \LaTeX{} source, line by line, showing how you proof-read the source with a screen reader before compiling.}
+
+\section{Writing with AI}
+
+An AI assistant can be asked to write mathematics in a chosen format, to
+convert existing text into that format, or to describe a document. The student
+still has to read and check what the AI produces --- the checking skill does
+not go away --- but the output can be customised in advance: ``give me this
+equation in \LaTeX{}'', ``read this back as plain text'', ``describe each step
+separately''.
+
+\authorprompt{Describe how you actually use AI for mathematics writing: typical prompts, how you verify the result, and a case where the AI produced something wrong that you caught (or did not).}
+
+\section{Version control}
+
+Because computer writing produces text files, the work can be versioned with
+Git: every draft is kept, changes are reviewable, and no version is ever lost.
+This directly answers the typewriter's worst weakness --- there is no
+irreversible typing here. \authorprompt{State whether you use Git for your own mathematics work, and if so, show a short example of a commit history for one assignment.}

@@ -1,0 +1,38 @@
+# LaTeX intermediates
+*.aux
+*.out
+*.toc
+*.log
+*.idx
+*.ilg
+*.ind
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.bak0
+indent.log
+
+# Pandoc flattening intermediates
+flat.tex
+flat.tex.macros
+
+# tex4ht / tex4ebook scratch (make4ht HTML, tex4ebook EPUB)
+*.4ct
+*.4tc
+*.dvi
+*.idv
+*.lg
+*.xref
+*.tmp
+*.css
+*.opf
+*.ncx
+*.xhtml
+*epub3/
+
+# Build outputs (attached to GitHub releases, not tracked)
+the-blind-mathematics-student.pdf
+the-blind-mathematics-student.html
+the-blind-mathematics-student.epub
+the-blind-mathematics-student.md
+site/

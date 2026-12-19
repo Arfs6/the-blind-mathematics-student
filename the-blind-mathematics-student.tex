@@ -1,0 +1,101 @@
+\documentclass[11pt,a4paper]{book}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{positioning}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage{geometry}
+\geometry{margin=2.5cm}
+
+\hypersetup{
+  pdftitle={The Blind Mathematics Student: Writing and Reading Mathematics at University},
+  pdfauthor={Arfs6},
+  pdfsubject={Writing and reading mathematics as a blind university student: braille, typewriter, transcriber, and computer methods},
+  pdfkeywords={blind students, mathematics, braille, Nemeth, accessibility, screen readers, LaTeX},
+  colorlinks=true,
+  linkcolor=blue!50!black,
+  urlcolor=blue!50!black,
+  citecolor=blue!50!black
+}
+
+\newcommand{\booktitle}{The Blind Mathematics Student}
+\newcommand{\booksubtitle}{Writing and Reading Mathematics at University}
+
+% Placeholder note: text that only the author can supply from personal experience.
+% Rendered distinctly in PDF; in HTML/EPUB the box is rendered by tex4ht, and
+% in Markdown scripts/flatten.sh expands it to a blockquote. Searchable as
+% "AUTHOR PROMPT". Use \authorpromptinline inside table cells and list items.
+\newcommand{\authorprompt}[1]{%
+  \par\medskip\noindent\fcolorbox{red!60!black}{red!5}{%
+    \parbox{\dimexpr\textwidth-2\fboxsep-2\fboxrule\relax}{%
+      \textbf{AUTHOR PROMPT --- experience needed:} #1}}%
+  \par\medskip}
+\newcommand{\authorpromptinline}[1]{%
+  \textbf{[AUTHOR PROMPT]} #1}
+
+% Figure placeholder: a numbered box standing where a figure will go.
+% Every real figure must carry a written description for blind readers; see figures/ATTRIBUTION.md.
+\newcommand{\figureplaceholder}[2]{%
+  \begin{center}
+    \fbox{\parbox{0.85\textwidth}{\centering
+      \vspace{1em}
+      \textbf{Figure:} #1\\[0.5em]
+      \textit{#2}\\[1em]}}
+  \end{center}}
+
+
+\title{\booktitle\\[0.5em]\large\booksubtitle}
+\author{Arfs6}
+\date{\today}
+
+\begin{document}
+
+\frontmatter
+\maketitle
+
+\chapter*{Licence}
+\addcontentsline{toc}{chapter}{Licence}
+
+This book, \textit{\booktitle: \booksubtitle}, is licensed under the
+Creative Commons Attribution-ShareAlike 4.0 International Licence (CC BY-SA 4.0).
+
+\begin{center}
+	\fbox{\parbox{0.85\textwidth}{\centering
+			You are free to share and adapt this work for any purpose, even commercially,
+			provided you give appropriate credit, link to the licence, and indicate if
+			changes were made. If you remix or build upon this work, you must distribute
+			your contributions under the same licence. Attribution and licence details
+			for individual photographs are recorded in \texttt{figures/ATTRIBUTION.md}.}}
+\end{center}
+
+Full licence text: \url{https://creativecommons.org/licenses/by-sa/4.0/}
+
+\tableofcontents
+
+\mainmatter
+
+\input{chapters/01-overview}
+\input{chapters/02-braille}
+\input{chapters/03-typewriter}
+\input{chapters/04-transcriber}
+\input{chapters/05-computer-writing}
+\input{chapters/06-computer-reading}
+\input{chapters/07-one-exercise-four-ways}
+\input{chapters/08-graphs-and-diagrams}
+\input{chapters/09-resources-glossary}
+
+\appendix
+\chapter{Notes for the Second Book}
+\input{chapters/appendix-book2}
+
+\backmatter
+
+\end{document}

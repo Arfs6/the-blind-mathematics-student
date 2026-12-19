@@ -1,0 +1,57 @@
+\chapter{Graphs and Diagrams}
+
+Graphs and geometric diagrams are the hardest part of mathematics to make
+accessible, and this chapter is deliberately the shortest and most honest in
+the book: the author has avoided graphs and has little experience with them.
+What follows is therefore a framework for thinking about the problem, plus
+clearly marked gaps, rather than invented expertise.
+
+\section{Why graphs are different}
+
+A graph is not a sequence of symbols. It is a two-dimensional relationship ---
+shape, trend, intercepts, turning points --- that must be understood as a
+whole. Every method in this book except the computer converts mathematics
+into a one-dimensional sequence (braille cells, typed characters, spoken
+words), and a sequence can only describe a graph \emph{about} as well as a
+list of coordinates describes a picture. The information is present, but the
+understanding it produces is different and slower to build.
+
+\begin{figure}[ht]
+	\centering
+	\begin{tikzpicture}[scale=1.4]
+		\draw[->] (-0.3,0) -- (3.2,0) node[right] {$x$};
+		\draw[->] (0,-0.3) -- (0,2.6) node[above] {$y$};
+		\draw[domain=0:2.8, smooth, thick] plot (\x,{\x*\x/3});
+		\node at (2.1,1.9) {$y=x^2/3$};
+	\end{tikzpicture}
+	\caption{A parabola on coordinate axes. Description: the $x$-axis runs
+		horizontally and the $y$-axis vertically. The curve $y = x^2/3$ starts at the
+		origin, rises gently at first, and curves upward more steeply as $x$ increases;
+		at $x=3$ its height is $y=3$. A blind reader needs this description (or an
+		equivalent tactile graph) because the equation alone does not convey the
+		shape.}
+	\label{fig:parabola}
+\end{figure}
+
+\section{Options, honestly assessed}
+
+\begin{itemize}
+	\item \textbf{Tactile graphs} --- raised-line drawings produced by hand,
+	      embosser, or swell paper. \authorpromptinline{State whether you have used tactile graphs, and if so, describe producing and reading one for a simple curve.}
+	\item \textbf{Verbal description} --- a sighted person or an AI describes
+	      the axes, the shape, and the key features. \authorpromptinline{Describe how you have had graphs described to you, and what information such descriptions usually lost.}
+	\item \textbf{Data-first reading} --- reading the underlying values (a table
+	      from the equation) and reasoning from them, without attempting to
+	      ``see'' the curve. \authorpromptinline{This is likely your actual route. Describe it with one example: how you worked with a question involving a graph without seeing it.}
+	\item \textbf{Computer models} --- using a computer to explore an equation
+	      numerically: evaluating it at chosen points, finding roots, and
+	      building the picture from values. \authorpromptinline{Add any experience here, or mark it as unexplored.}
+\end{itemize}
+
+\section{What this book does not do}
+
+This book does not pretend to teach graph work it has not experienced. A
+future edition, written with a blind student who works with graphs daily, would
+expand this chapter substantially. Until then, readers should treat graphs as
+the known gap in blind mathematics education --- and as a strong argument for
+the computer method, which at least gives the student the underlying data.

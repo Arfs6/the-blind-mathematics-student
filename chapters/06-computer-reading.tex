@@ -1,0 +1,92 @@
+\chapter{Reading Mathematics on a Computer}
+\label{chap:computer-reading}
+
+Reading mathematics on a computer means receiving it in a form a screen reader
+(or braille display) can present accurately. The same file that a sighted
+student opens without thought may be useless, misleading, or exhausting to a
+blind student. This chapter covers what works, what does not, and how to
+convert between the two.
+
+\section{Reading in Microsoft Word}
+
+Word documents with equation objects can be read by a screen reader, which
+announces the equations in a spoken form. This is workable for short material
+but slow for long documents, and nested structures (fractions inside roots)
+are hard to follow by ear alone.
+
+\section{Reading in a browser or HTML viewer}
+
+HTML is currently the most accessible reading format for mathematics on the
+web: equations can be presented with spoken descriptions, headings can be
+navigated, and the text can be reflowed for a braille display. When a lecturer
+or publisher provides HTML, a blind student can read independently and at
+speed.
+
+\section{Reading AI-produced text}
+
+An AI assistant can read mathematics aloud in a customised form: expanded,
+step by step, or converted to plain text. The student still reads what the AI
+gives --- the AI is a presenter, not an oracle --- but customisation makes the
+presentation fit the task: a summary for revision, a symbol-by-symbol reading
+for learning new notation, or a plain-text version for editing.
+
+\authorprompt{Give one concrete example: a piece of mathematics you had an AI read to you, the prompt you used, how the presentation differed from the source, and how you verified nothing was lost.}
+
+\section{Reading plain text, Markdown, and \LaTeX{} source}
+
+Plain text is the most honest format: what you see (hear) is exactly what is
+there. Reading \LaTeX{} or Markdown source means hearing the markup ---
+\texttt{\textbackslash frac} and its braces --- which is verbose but completely
+unambiguous. For a student who knows the notation, source reading is the most
+reliable way to check an equation character by character.
+
+\section{Why PDF reading is horrible}
+
+Reading mathematics from a PDF file is horrible. A PDF stores positioned
+glyphs, not meaning: a fraction is two numbers placed on a page, a root sign
+is a picture, and a superscript is a smaller character raised by a few points.
+A screen reader must guess the structure from positions, and it guesses badly.
+Equations come out flattened, reordered, or dropped entirely. A scanned PDF is
+worse still, because the ``text'' is a photograph of text.
+
+The practical rule is: \textbf{never accept a PDF as the only copy}. Ask for
+the source (Word, \LaTeX, Markdown, HTML) or convert it yourself, knowing that
+conversion of a PDF is rescue work, not reading.
+
+\section{Converting between formats with Pandoc}
+
+Pandoc is a tool that converts files from one format to another. The practical
+consequence for a blind student is large: write once --- in Markdown or
+\LaTeX{} --- and read in whichever format suits the moment, because the same
+source compiles to HTML for browsing, EPUB for an e-reader, PDF for submission,
+and Markdown for editing.
+
+\begin{figure}[ht]
+	\centering
+	\begin{tikzpicture}[node distance=1.2cm and 2.2cm, box/.style={draw, rounded corners, minimum width=2.6cm, minimum height=0.8cm, align=center}]
+		\node[box] (tex) {\LaTeX{} / Markdown\\source};
+		\node[box, right=of tex] (html) {HTML\\(browser reading)};
+		\node[box, below=of tex] (pdf) {PDF\\(submission)};
+		\node[box, below=of html] (epub) {EPUB\\(e-reader)};
+		\node[box, right=of epub] (md) {Markdown\\(editing)};
+		\draw[->] (tex) -- (html);
+		\draw[->] (tex) -- (pdf);
+		\draw[->] (tex) -- (epub);
+		\draw[->] (tex) -- (md);
+	\end{tikzpicture}
+	\caption{One source, many reading formats, via Pandoc. Description: the
+		\LaTeX{} or Markdown source in the centre converts outwards to HTML for
+		browser reading, PDF for submission to sighted markers, EPUB for e-readers,
+		and back to Markdown for editing. The student writes once and reads in
+		whichever format suits the task.}
+	\label{fig:pandoc}
+\end{figure}
+
+When you write as Markdown, you can read back what you wrote, or compile it to
+your preferred format. That round-trip --- write, read back, edit, convert ---
+is the computer method's decisive advantage over every other method in this
+book.
+
+\section{Learning time}
+
+\authorprompt{Estimate honestly, for each stage: learning the keyboard and screen reader, learning to write mathematics in your main format, and learning to read mathematics in other people's formats. These three curves are different lengths.}

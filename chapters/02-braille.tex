@@ -1,0 +1,103 @@
+\chapter{Braille}
+
+Braille is a tactile writing system based on a cell of six dots arranged in
+two columns of three. Each combination of dots represents a letter, a digit,
+or a punctuation mark. For mathematics, special braille codes extend this
+system so that fractions, roots, superscripts, and other symbols can be
+written and read by touch. The most widely known of these is the Nemeth Code
+for mathematics and science notation.
+
+\begin{figure}[ht]
+	\centering
+	\begin{tikzpicture}[scale=0.9, dot/.style={circle, draw, minimum size=6mm, inner sep=0pt}]
+		% Left column: dots 1, 2, 3. Right column: dots 4, 5, 6.
+		\node[dot] (d1) at (0,2) {1};
+		\node[dot] (d2) at (0,1) {2};
+		\node[dot] (d3) at (0,0) {3};
+		\node[dot] (d4) at (1,2) {4};
+		\node[dot] (d5) at (1,1) {5};
+		\node[dot] (d6) at (1,0) {6};
+	\end{tikzpicture}
+	\caption{A braille cell. Description for blind readers: the cell has two
+		columns. Reading top to bottom, the left column holds dots 1, 2, and 3; the
+		right column holds dots 4, 5, and 6. Every braille sign is a pattern of raised
+		dots within this cell.}
+	\label{fig:braille-cell}
+\end{figure}
+
+\section{Tools needed}
+
+\begin{itemize}
+	\item \textbf{Slate and stylus} --- a hinged frame that holds the paper and
+	      a handheld stylus used to punch dots into the paper from the back.
+	      Cheap and portable; the writing appears mirrored until the paper is
+	      flipped over.
+	\item \textbf{Perkins brailler} --- a mechanical machine with six keys and a
+	      paper carriage. Typing produces raised dots directly, in the correct
+	      orientation, so the page can be read immediately.
+	\item \textbf{Refreshable braille display} --- a computer peripheral whose
+	      pins rise and fall to show one line of braille, connected to a screen
+	      reader.
+	\item \textbf{Braille embosser} --- a printer-like device that produces
+	      braille pages from a computer file.
+\end{itemize}
+
+\figureplaceholder{A Perkins brailler}{Sourced photograph (Wikimedia Commons, CC BY-SA or public domain); attribution to be recorded in figures/ATTRIBUTION.md. Description will state orientation, keys, and paper carriage.}
+
+\authorprompt{Which of these tools do you personally use, and where did you obtain them in Nigeria? Note any cost or availability details you are willing to publish; anything else goes in the second-book log.}
+
+\section{Writing mathematics in braille}
+
+Writing mathematics in braille means using a code for mathematics such as
+Nemeth. Ordinary literary braille (in many countries, Unified English Braille)
+does not by itself cover fractions, exponents, roots, integrals, or algebraic
+manipulation. Nemeth supplies signs for these, including where a fraction
+begins and ends and how a superscript or subscript is opened and closed.
+
+Because a slate-and-stylus writer punches dots from behind the page, the
+writing is produced in reverse and only becomes readable when the page is
+turned over. A brailler avoids this mirroring and lets the writer read back as
+they go.
+
+\authorprompt{Add the worked example: take one short exercise (for example, a fraction with a squared term) and describe, cell by cell, exactly how you write it with a slate and stylus and on a Perkins brailler.}
+
+\subsection{What is hard about writing}
+
+\begin{itemize}
+	\item The notation must be planned before it is written; a fraction cannot
+	      be inserted afterwards without rewriting the line.
+	\item Errors are difficult to correct on paper --- a wrongly punched dot
+	      usually means rewriting the cell, the line, or the page.
+	\item Spatial layout (stacked fractions, words arranged under a root sign)
+	      must be converted into a one-dimensional sequence of cells.
+\end{itemize}
+
+\section{Reading mathematics in braille}
+
+Reading braille mathematics means decoding the Nemeth (or local) code by
+touch and reconstructing the two-dimensional layout mentally. Unlike a
+typewriter page (see Chapter~\ref{chap:typewriter}), a braille page can be
+re-read as many times as the reader needs, which makes checking for errors
+possible.
+
+\authorprompt{Describe how you check your own braille mathematics: how you re-read a worked solution, find the line where an error occurred, and decide what to rewrite.}
+
+\subsection{How it feels for a sighted person}
+
+\authorprompt{You noted wanting a passage on how braille feels to a sighted person encountering it for the first time --- what the dots feel like, how orientation is found on the page, and why reading is slower than reading print. Draft this from teaching others, if you have done so.}
+
+\section{Learning braille mathematics}
+
+\begin{itemize}
+	\item There are books and courses for learning braille online; a school for
+	      the blind or a rehabilitation school remains the most common formal
+	      route.
+	\item Nemeth is an additional code on top of literary braille and must be
+	      learned separately.
+\end{itemize}
+
+\authorprompt{Add the online resources you recommend, with links, and your honest estimate of how long learning Nemeth took you, broken into: recognising signs, writing fluently, and reading fluently.}
+
+\section{A worked exercise in braille}
+
+\authorprompt{Write out one complete exercise as you would produce it in braille: state the problem, give the dot-by-dot transcription, and describe how the finished page is read back and checked.}

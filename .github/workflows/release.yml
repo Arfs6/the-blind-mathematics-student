@@ -1,0 +1,57 @@
+name: Release
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Pandoc, TeX Live, tex4ht, and tex4ebook
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y pandoc texlive-latex-base texlive-latex-recommended \
+            texlive-fonts-recommended texlive-latex-extra tex4ht dvisvgm tidy zip latexpand
+
+      - name: Build PDF
+        run: |
+          for i in 1 2 3; do
+            pdflatex -interaction=nonstopmode -halt-on-error the-blind-mathematics-student.tex
+          done
+
+      - name: Build HTML with make4ht (MathJax; CSS and SVG diagrams travel with it)
+        run: |
+          make4ht -a debug the-blind-mathematics-student.tex "mathjax"
+          test -s the-blind-mathematics-student.html
+          zip -r the-blind-mathematics-student-html.zip \
+            the-blind-mathematics-student.html \
+            the-blind-mathematics-student.css \
+            the-blind-mathematics-student*x.svg
+
+      - name: Build EPUB with tex4ebook
+        run: |
+          tex4ebook -f epub3 the-blind-mathematics-student.tex
+          mv the-blind-mathematics-student-epub3/the-blind-mathematics-student.epub the-blind-mathematics-student.epub
+          test -s the-blind-mathematics-student.epub
+
+      - name: Build Markdown
+        run: |
+          bash scripts/flatten.sh
+          pandoc flat.tex -o the-blind-mathematics-student.md --to=gfm
+          test -s the-blind-mathematics-student.md
+
+      - name: Publish release with all formats
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            the-blind-mathematics-student.pdf
+            the-blind-mathematics-student-html.zip
+            the-blind-mathematics-student.epub
+            the-blind-mathematics-student.md
