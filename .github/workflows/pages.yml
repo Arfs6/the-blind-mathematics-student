@@ -27,7 +27,7 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y texlive-latex-recommended texlive-latex-extra \
-            texlive-fonts-recommended tex4ht dvisvgm
+            texlive-fonts-recommended tex4ht texlive-extra-utils dvisvgm
 
       - name: Build HTML book with make4ht
         run: |

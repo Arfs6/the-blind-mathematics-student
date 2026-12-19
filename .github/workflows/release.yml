@@ -18,7 +18,8 @@ jobs:
         run: |
           sudo apt-get update
           sudo apt-get install -y pandoc texlive-latex-base texlive-latex-recommended \
-            texlive-fonts-recommended texlive-latex-extra tex4ht dvisvgm tidy zip latexpand
+            texlive-fonts-recommended texlive-latex-extra tex4ht texlive-extra-utils \
+            dvisvgm tidy zip latexpand
 
       - name: Build PDF
         run: |
