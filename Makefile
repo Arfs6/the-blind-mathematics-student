@@ -10,7 +10,7 @@
 # including TikZ diagrams, MathJax, and the book's \authorprompt boxes.
 STEM := the-blind-mathematics-student
 
-.PHONY: all pdf html epub markdown clean distclean
+.PHONY: all pdf html epub markdown clean distclean version-check bump-major bump-minor bump-patch
 
 all: pdf html epub markdown
 
@@ -46,3 +46,15 @@ clean:
 
 distclean: clean
 	rm -f $(STEM).pdf $(STEM).html $(STEM).epub $(STEM).md
+
+version-check:
+	bash scripts/version.sh check
+
+bump-major:
+	bash scripts/version.sh bump major
+
+bump-minor:
+	bash scripts/version.sh bump minor
+
+bump-patch:
+	bash scripts/version.sh bump patch

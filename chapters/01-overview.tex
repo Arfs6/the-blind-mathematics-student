@@ -87,9 +87,29 @@ university-level mathematics.
 \section{Versioning this book}
 
 This book lives in a Git repository, so every sentence can be traced, revised,
-and rolled back. \textbf{Cite a release number} --- for example, v1.0.0 ---
-when referring to this book, so that the exact text you mean can always be
-retrieved. Downloads from a release are fixed versions. The live repository
-and the online edition always show the newest text, which may differ from
-any release; that is useful for following corrections, but it is not a
+and rolled back. \textbf{Cite the exact version shown on the title page}
+when referring to this book, so that the text you mean can always be
+retrieved. The version has three parts, \texttt{MAJOR.MINOR.PATCH}:
+
+\begin{itemize}
+	\item The \textbf{major} number identifies the edition. Version~1 is the
+	      first edition, released when the present book is ready for general
+	      consumption. Version~2 is reserved for the expanded edition produced
+	      with additional contributors.
+	\item The \textbf{minor} number changes for substantive editorial
+	      changes, such as expanding or removing a paragraph, adding or
+	      removing a section, or reorganising material. The patch number then
+	      returns to zero.
+	\item The \textbf{patch} number changes for small corrections that do not
+	      alter the substance, such as grammar, spelling, punctuation,
+	      formatting, or a broken link.
+\end{itemize}
+
+A version ending in \texttt{-draft} is still being prepared and should not
+be cited as a finished release. Once a completed version is released, its
+Git tag and the \texttt{VERSION} file must agree exactly---for example, the
+files identify version \texttt{1.0.0} and the release is tagged
+\texttt{v1.0.0}. Downloads from a release are fixed versions. The live
+repository and online edition always show the newest text, which may differ
+from any release; that is useful for following corrections, but it is not a
 stable reference.

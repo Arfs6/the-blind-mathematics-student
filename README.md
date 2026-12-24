@@ -15,11 +15,42 @@ guardians, and caretakers also.
 > Status: draft in progress. Blocks marked **AUTHOR PROMPT — experience
 > needed** in the text are placeholders for the author's own experience and
 > are being filled in chapter by chapter. Nothing in those boxes is invented.
+>
+> **Version:** `0.0.0-draft (draft)`
 
 ## Read the book
 
 - **Online (GitHub Pages):** https://arfs6.github.io/the-blind-mathematics-student/
 - **Downloads:** the latest release provides PDF, EPUB, HTML, and Markdown.
+
+## Versioning
+
+Cite the exact version shown on the title page when referring to a fixed
+text. The format is `MAJOR.MINOR.PATCH`:
+
+- **Major** identifies the edition. `1.x.x` is the first consumable edition;
+  `2.x.x` is reserved for the expanded edition with more contributors.
+- **Minor** is bumped for substantive changes, such as expanding or removing
+  a paragraph or section, or reorganising material. Patch resets to `0`.
+- **Patch** is bumped for grammar, spelling, punctuation, formatting, broken
+  links, and other small corrections.
+
+A `-draft` suffix means the version is still being prepared and is not a
+finished release. The `VERSION` file is the source of truth; the release
+workflow requires the Git tag to match it exactly (for example, version
+`1.0.0` is tagged `v1.0.0`).
+
+Normally, bump the version in the same commit as a substantive or correcting
+change once the intended level is clear. Automated checks detect formatting
+and synchronisation errors, but they cannot decide whether a change is
+major, minor, or patch; that editorial judgement remains manual.
+
+```sh
+make version-check   # validate VERSION and synchronised copies
+make bump-patch      # small corrections
+make bump-minor      # substantive paragraph/section changes
+make bump-major      # a new edition
+```
 
 ## Licence
 
@@ -43,6 +74,10 @@ make markdown   # GitHub-flavoured Markdown (Pandoc)
 make all        # everything
 make clean      # remove intermediates: flat.tex, *.aux/*.toc/*.log, site/, tex4ht/epub scratch (keeps built book files)
 make distclean  # clean, plus remove the built PDF/HTML/EPUB/Markdown
+make version-check  # validate VERSION and its copies in LaTeX/README
+make bump-patch     # increment PATCH (small corrections)
+make bump-minor     # increment MINOR and reset PATCH (substantive changes)
+make bump-major     # increment MAJOR and reset MINOR/PATCH (new edition)
 ```
 
 HTML and EPUB are built directly from the LaTeX with tex4ht, so TikZ
@@ -56,9 +91,12 @@ no gap is lost in that format.
 
 ```
 the-blind-mathematics-student.tex   main LaTeX file (title, licence, TOC)
+VERSION                             source of truth for the book version
 chapters/                           one .tex file per chapter
 figures/ATTRIBUTION.md              photo credits and licences
 scripts/flatten.sh                  inlines chapters for Pandoc builds
+scripts/version.sh                  validates and bumps VERSION synchronously
+AGENTS.md                           versioning/build instructions for agents
 Makefile                            local build targets
 .github/workflows/pages.yml         publishes the HTML book to GitHub Pages
 .github/workflows/release.yml       builds PDF/EPUB/HTML/Markdown on version tags
@@ -67,8 +105,12 @@ Makefile                            local build targets
 ## Publishing
 
 - Pushes to `main` rebuild the GitHub Pages site automatically.
-- Tagging a release (for example `v1.0.0`) builds all four formats and
-  attaches them to a GitHub release.
+- Before tagging, remove `-draft` from the completed intended version in
+  `VERSION`, synchronise and verify it with `scripts/version.sh`, commit it,
+  and only then tag that commit. For example, version `1.0.0` is tagged
+  `v1.0.0`.
+- The release workflow checks that the Git tag exactly matches `VERSION`,
+  then builds all four formats and attaches them to a GitHub release.
 
 A second book — lectures, examinations, costs, Nigerian provision, and other
 logistical skills — is planned. Material for it is parked outside this
