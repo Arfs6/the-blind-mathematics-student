@@ -22,7 +22,40 @@ student check the work afterwards.
 
 \subsection{In braille}
 
-\authorprompt{Write Exercise 1 in Nemeth braille: give the cell-by-cell transcription of the problem and of your working (dots numbered per cell), and describe how you would re-read and check it on a Perkins brailler and with a slate.}
+The transcriptions in this subsection follow \textit{The Nemeth Braille
+	Code for Mathematics and Science Notation} (2022), published by the Braille
+Authority of North America; see Chapter~\ref{chap:resources}. Cells are
+shown in braille ASCII, with the dots of each cell in brackets. A blank cell
+is written as a space.
+
+Fraction arithmetic is linear in Nemeth: a simple fraction is enclosed by
+an opening fraction indicator (dots 1456, written \texttt{?}) and a closing
+fraction indicator (dots 3456, written \texttt{\#}), with the horizontal
+fraction line (dots 34, written \texttt{/}) between numerator and
+denominator (Rule~13). The equals sign is dots 123456 (written \texttt{.k}),
+the plus sign is dots 346 (\texttt{+}), and numerals follow the numeric
+indicator (dots 3456, also \texttt{\#}) at the start of a number. The whole
+exercise, problem and working, is therefore:
+
+\begin{verbatim}
+#?1/2# + ?3/6# + ?2/6# .k ?5/6#
+\end{verbatim}
+
+Cell by cell, the first fraction is: numeric indicator \texttt{\#} (3456),
+opening fraction \texttt{?} (1456), numerator \texttt{1} (dot~2), fraction
+line \texttt{/} (34), denominator \texttt{2} (dots 23), closing fraction
+\texttt{\#} (3456). Every following fraction reuses the same opening and
+closing signs; after a plus sign or an equals sign the numerator needs no
+new numeric indicator, because the previous sign has already set the
+number mode. The equation sign \texttt{.k} (dots 46 then 13, together read
+as the single equals cell 123456 in dot notation) appears once, before the
+final answer $\frac56$.
+
+Reading this back on a Perkins brailler is done by touch while writing, so
+a missed closing indicator is felt immediately as the line runs on. With a
+slate and stylus the paper must be removed and flipped before the line can
+be read at all, and a missing \texttt{\#} is typically found only then ---
+which is why slate writers plan the closing signs before they start.
 
 \subsection{On the typewriter}
 
@@ -63,7 +96,42 @@ spoken description, or a screen-reader announcement.
 
 \subsection{In braille}
 
-\authorprompt{Write Exercise 2 in Nemeth braille, cell by cell: how do you open and close the matrix, separate rows and columns, and write the determinant step? Describe reading it back and checking the layout by touch.}
+A matrix is the test case for layout. By Rule~25.8 of the Nemeth Code
+(2022), each entry is left-justified in its column, successive rows follow
+without a skipped line when space allows, one blank cell separates columns,
+and a numeric indicator is required before numbers inside the matrix; a
+single letter needs no English-letter indicator (Rule~6.4.4). Enlarged
+brackets, used when the printed brackets span the whole matrix, are marked
+by dot~6 before the bracket (``@,'' in ASCII): the opening enlarged bracket
+is dots 4-6-12356 (\texttt{@,(}) and the closing enlarged bracket is dots
+4-6-23456 (\texttt{@,)}), as in Example~19-34 of the code.
+
+The matrix $A$, and the determinant evaluation, are therefore written:
+
+\begin{verbatim}
+a .k @,(a b@,)
+`,(c d@,)
+det .k ad-bc .k 5
+\end{verbatim}
+
+Row by row: \texttt{a} (dot~1), space, equals \texttt{.k} (dots 46, 13),
+space, opening enlarged bracket \texttt{@,(} (dots 4, 6, 12356), entry
+\texttt{a} (dot~1), one blank cell, entry \texttt{b} (dots 12), closing
+enlarged bracket \texttt{@,)} (dots 4, 6, 23456). The second row begins
+with \texttt{`,(} --- the lower bracket stroke (dots 1346), dot~6, and the
+left bracket --- then \texttt{c} (dots 14), one blank cell, \texttt{d}
+(dots 145), and the closing bracket. The determinant step is written out in
+full: \texttt{det} (dots 145, 15, 2345), equals, \texttt{ad} (dots 1, 145),
+minus (dots 36), \texttt{bc} (dots 12, 14), equals, and the numeric result
+\texttt{5} (dots 26) after a fresh numeric indicator.
+
+Reading this back is where the layout discipline pays off: because columns
+are left-justified with exactly one blank cell between them, the fingertip
+lands on the same column positions on every row, and a transposed entry is
+felt as a misalignment rather than discovered as a wrong answer. On a slate
+the same check is only possible after the paper is removed and flipped,
+which is one more reason matrices were usually written on a brailler when
+one was available.
 
 \subsection{On the typewriter}
 

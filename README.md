@@ -97,6 +97,7 @@ figures/ATTRIBUTION.md              photo credits and licences
 scripts/flatten.sh                  inlines chapters for Pandoc builds
 scripts/version.sh                  validates and bumps VERSION synchronously
 AGENTS.md                           versioning/build instructions for agents
+CONTRIBUTORS.md                     everyone credited outside Acknowledgements
 Makefile                            local build targets
 .github/workflows/pages.yml         publishes the HTML book to GitHub Pages
 .github/workflows/release.yml       builds PDF/EPUB/HTML/Markdown on version tags
